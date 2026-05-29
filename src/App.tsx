@@ -1,3 +1,5 @@
+// App.tsx
+import { useState } from 'react';
 import './App.css';
 
 import profileImage from './assets/IMG_20260528_161111.jpg';
@@ -5,13 +7,19 @@ import legacyResponsive from './assets/legacy-responsive.png';
 import frontendDevelopment from './assets/frontend-development.png';
 
 export default function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
     <div className="portfolio">
 
       {/* Header */}
       <header className="header">
-        <h1>Francis Seblos</h1>
 
+        <h1 className="logo">
+          Francis Seblos
+        </h1>
+
+        {/* Desktop Navigation */}
         <nav className="nav">
           <a href="#home">Home</a>
           <a href="#experience">Experience</a>
@@ -19,10 +27,29 @@ export default function App() {
           <a href="#projects">Projects</a>
           <a href="#contact">Contact</a>
         </nav>
+
+        {/* Mobile Menu Button */}
+        <button
+          className="menu-toggle"
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          {menuOpen ? '✖' : '☰'}
+        </button>
+
+        {/* Mobile Dropdown */}
+        <div className={`mobile-nav ${menuOpen ? 'show' : ''}`}>
+          <a href="#home" onClick={() => setMenuOpen(false)}>Home</a>
+          <a href="#experience" onClick={() => setMenuOpen(false)}>Experience</a>
+          <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
+          <a href="#projects" onClick={() => setMenuOpen(false)}>Projects</a>
+          <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
+        </div>
+
       </header>
 
       {/* Hero Section */}
       <section id="home" className="hero">
+
         <img
           src={profileImage}
           alt="Profile"
@@ -31,14 +58,21 @@ export default function App() {
 
         <div className="hero-text">
           <h2>Hello, I'm Francis 👋</h2>
-          <p>IT Technology Junior Associate.</p>
+         <p style={{ color: 'black' }}>
+  IT Technology Junior Associate.
+</p>
         </div>
+
       </section>
 
       {/* About */}
       <section id="about" className="section">
+
         <div className="about-form">
-          <h2 className="about-title">👨‍💻 About Me</h2>
+
+          <h2 className="about-title">
+            👨‍💻 About Me
+          </h2>
 
           <form className="about-box">
 
@@ -72,17 +106,21 @@ export default function App() {
             </div>
 
           </form>
+
         </div>
+
       </section>
 
       {/* Projects */}
       <section id="projects" className="section">
-        <h2>🚀 Projects</h2>
+
+        <h2>🚀 Certificate  </h2>
 
         <div className="projects">
 
           {/* Project 1 */}
           <div className="card">
+
             <img
               src={legacyResponsive}
               alt="Legacy Responsive"
@@ -93,10 +131,12 @@ export default function App() {
             <p>
               CSS techniques for flexible and user-friendly layouts.
             </p>
+
           </div>
 
           {/* Project 2 */}
           <div className="card">
+
             <img
               src={frontendDevelopment}
               alt="Front-End Development"
@@ -107,13 +147,16 @@ export default function App() {
             <p>
               TypeScript to deliver responsive web experiences.
             </p>
+
           </div>
 
         </div>
+
       </section>
 
       {/* Experience */}
       <section id="experience" className="section">
+
         <h2 className="section-title">
           💼 Experience
         </h2>
@@ -121,6 +164,7 @@ export default function App() {
         <div className="experience-container">
 
           <div className="experience-card">
+
             <div className="emoji">🚀</div>
 
             <h3>Sites@Scale Intern</h3>
@@ -132,9 +176,11 @@ export default function App() {
             <p>
               Built responsive websites using React and TypeScript.
             </p>
+
           </div>
 
           <div className="experience-card">
+
             <div className="emoji">💻</div>
 
             <h3>Junior Associate</h3>
@@ -146,13 +192,16 @@ export default function App() {
             <p>
               Developed modern websites with responsive UI.
             </p>
+
           </div>
 
         </div>
+
       </section>
 
       {/* Contact */}
       <section id="contact" className="section">
+
         <h2 className="contact-title">
           📬 Contact Me
         </h2>
@@ -184,6 +233,7 @@ export default function App() {
           </button>
 
         </form>
+
       </section>
 
       {/* Footer */}
